@@ -1,0 +1,11 @@
+name: 'OVYON OS: hassfest'
+description: 'OVYON OS: hassfest'
+runs:
+  using: "composite"
+  steps: 
+    - shell: bash
+      run: echo "::add-matcher::${{ github.action_path }}/problem-matcher.json"
+
+    - shell: bash
+      run: |
+        docker run --rm -v ${{ github.workspace }}://github/workspace ghcr.io/ovyon/hassfest
